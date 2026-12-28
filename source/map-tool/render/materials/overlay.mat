@@ -1,0 +1,19 @@
+material {
+    name : overlay,
+    shadingModel : unlit,
+    blending : transparent,
+    doubleSided : true,
+    depthWrite : false,
+    requires : [ color ],
+    parameters : [
+        { type : float4, name : color }
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        float4 c = getColor() * materialParams.color;
+        material.baseColor = float4(c.rgb * c.a, c.a);
+    }
+}

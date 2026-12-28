@@ -1,0 +1,176 @@
+{
+ "alphaMap": {
+  "semantic": "0x0A301628",
+  "votes": 41,
+  "total": 41,
+  "alternatives": []
+ },
+ "aoMap": {
+  "semantic": "0x07176BF2",
+  "votes": 274,
+  "total": 274,
+  "alternatives": []
+ },
+ "colorMap": {
+  "semantic": "0xA0AB1041",
+  "votes": 1036,
+  "total": 1036,
+  "alternatives": []
+ },
+ "colorMapDetail2": {
+  "semantic": "0x80951342",
+  "votes": 8,
+  "total": 8,
+  "alternatives": []
+ },
+ "customizeMask": {
+  "semantic": "0x9A97E4B1",
+  "votes": 5,
+  "total": 5,
+  "alternatives": []
+ },
+ "detailColorMap": {
+  "semantic": "0x3832C5B0",
+  "votes": 19,
+  "total": 19,
+  "alternatives": []
+ },
+ "detailColorMapSoftlightBase": {
+  "semantic": "0x5830E035",
+  "votes": 56,
+  "total": 56,
+  "alternatives": []
+ },
+ "detailMap": {
+  "semantic": "0xEB529B4D",
+  "votes": 70,
+  "total": 70,
+  "alternatives": []
+ },
+ "detailMap1": {
+  "semantic": "0x55A604DC",
+  "votes": 6,
+  "total": 6,
+  "alternatives": []
+ },
+ "detailMap2": {
+  "semantic": "0x55A604DF",
+  "votes": 7,
+  "total": 7,
+  "alternatives": []
+ },
+ "detailMaskMap": {
+  "semantic": "0x3EDCE059",
+  "votes": 1,
+  "total": 1,
+  "alternatives": []
+ },
+ "detailNormal1": {
+  "semantic": "0x95DF2A73",
+  "votes": 6,
+  "total": 6,
+  "alternatives": []
+ },
+ "detailNormal2": {
+  "semantic": "0x95DF2A70",
+  "votes": 6,
+  "total": 6,
+  "alternatives": []
+ },
+ "detailNormal3": {
+  "semantic": "0x95DF2A71",
+  "votes": 1,
+  "total": 1,
+  "alternatives": []
+ },
+ "detailNormal4": {
+  "semantic": "0x95DF2A76",
+  "votes": 1,
+  "total": 1,
+  "alternatives": []
+ },
+ "detailNormalMask": {
+  "semantic": "0xD4A24996",
+  "votes": 17,
+  "total": 17,
+  "alternatives": []
+ },
+ "heightMap": {
+  "semantic": "0xFBFD3A43",
+  "votes": 6,
+  "total": 6,
+  "alternatives": []
+ },
+ "mixMap": {
+  "semantic": "0x04429A80",
+  "votes": 9,
+  "total": 9,
+  "alternatives": []
+ },
+ "normalMap": {
+  "semantic": "0x59D30D0F",
+  "votes": 829,
+  "total": 829,
+  "alternatives": []
+ },
+ "perceptualRoughnessMap": {
+  "semantic": "0xE9817F0D",
+  "votes": 321,
+  "total": 321,
+  "alternatives": []
+ },
+ "perceptualRoughnessMapDetail2": {
+  "semantic": "0x5031EE8E",
+  "votes": 7,
+  "total": 7,
+  "alternatives": []
+ },
+ "revealMap": {
+  "semantic": "0x34D849D5",
+  "votes": 214,
+  "total": 214,
+  "alternatives": []
+ },
+ "skirtBreakUpMask": {
+  "semantic": "0xC835D699",
+  "votes": 1,
+  "total": 1,
+  "alternatives": []
+ },
+ "specColorMap": {
+  "semantic": "0xEC443804",
+  "votes": 113,
+  "total": 113,
+  "alternatives": []
+ },
+ "specularMapDetail2": {
+  "semantic": "0x4ED66430",
+  "votes": 4,
+  "total": 4,
+  "alternatives": []
+ },
+ "thicknessMap": {
+  "semantic": "0x2335512A",
+  "votes": 2,
+  "total": 2,
+  "alternatives": []
+ },
+ "thinFilmThicknessMap": {
+  "semantic": "0xBA68F89F",
+  "votes": 2,
+  "total": 2,
+  "alternatives": []
+ },
+ "tintMask": {
+  "semantic": "0x199A03D3",
+  "votes": 888,
+  "total": 888,
+  "alternatives": []
+ },
+ "velveteenMask": {
+  "semantic": "0x6FB66F22",
+  "votes": 1,
+  "total": 1,
+  "alternatives": []
+ }
+}

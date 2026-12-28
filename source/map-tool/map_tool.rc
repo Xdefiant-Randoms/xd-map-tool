@@ -1,0 +1,12 @@
+#pragma code_page(65001)
+
+#include "windows.h"
+#include "resource.hpp"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP_ICON ICON DISCARDABLE "app_icon.ico"
+
+#include "ui_embed.rc"
+
+#include "materials_embed.rc"

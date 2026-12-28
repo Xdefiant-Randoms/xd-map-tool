@@ -1,0 +1,14 @@
+/build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+.vs/
+*.user
+*.suo
+logs/
+*.log
+__pycache__/
+*.pyc
+/deps/filament/
+/local/

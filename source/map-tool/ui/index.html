@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XDefiant Map Tool</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <span class="tag">Map Tool</span>
+        <span class="titlebar-name" id="title-project">No map loaded</span>
+        <span class="dirty-dot" id="title-dirty" title="Unsaved changes" hidden></span>
+      </div>
+      <div class="titlebar-tools">
+        <button type="button" class="cap-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+        <button type="button" class="cap-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+        <button type="button" class="cap-btn primary" id="btn-save" title="Save project (Ctrl+S)" disabled>Save</button>
+        <button type="button" class="cap-btn" id="btn-help" title="Shortcuts and help (H)">?</button>
+      </div>
+      <p class="titlebar-credit">Created by <b>BodNJenie</b></p>
+      <div class="titlebar-actions">
+        <button type="button" class="win-btn" id="win-min" aria-label="Minimise" title="Minimise"><span class="win-glyph minus"></span></button>
+        <button type="button" class="win-btn" id="win-max" aria-label="Maximise" title="Maximise"><span class="win-glyph square"></span></button>
+        <button type="button" class="win-btn shut" id="win-close" aria-label="Close" title="Close"><span class="win-glyph close"></span></button>
+      </div>
+    </header>
+
+    <div class="frame" id="frame">
+      <nav class="rail" id="rail" aria-label="Sections"></nav>
+
+      <aside class="dock" id="dock"></aside>
+      <main class="stage" id="stage">
+        <div class="viewport" id="viewport">
+          <div class="viewport-bar" id="viewport-bar"></div>
+          <div class="viewport-empty" id="viewport-empty">
+            <div>
+              <h2>No map loaded</h2>
+              <p>Open the <b>Import</b> page, choose a CoD map source pack and load a map.</p>
+            </div>
+          </div>
+          <div class="tool-banner" id="tool-banner" hidden></div>
+        </div>
+      </main>
+      <aside class="inspector" id="inspector"></aside>
+      <section class="full-page" id="full-page" hidden></section>
+    </div>
+
+    <footer class="statusbar">
+      <span id="status-hint">Ready.</span>
+      <span id="status-selection"></span>
+      <span class="status-right" id="status-camera"></span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="help" hidden></div>
+  <div class="overlay" id="modal" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

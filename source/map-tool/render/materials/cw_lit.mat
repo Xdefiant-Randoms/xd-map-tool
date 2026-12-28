@@ -1,0 +1,78 @@
+material {
+    name : cw_lit_${BLENDING},
+    shadingModel : lit,
+    blending : ${BLENDING},
+    maskThreshold : 0.3,
+    doubleSided : true,
+    requires : [ uv0, color, tangents ],
+    parameters : [
+        { type : sampler2d, name : baseColorMap },
+        { type : sampler2d, name : tintMap },
+        { type : sampler2d, name : glossMap },
+        { type : sampler2d, name : normalMap },
+        { type : sampler2d, name : aoMap },
+        { type : sampler2d, name : revealMap },
+        { type : sampler2d, name : alphaMap },
+        { type : float3, name : tint },
+        { type : float4, name : flags },
+        { type : float4, name : maps },
+        { type : float4, name : reveal },
+        { type : float, name : roughness }
+    ]
+}
+
+fragment {
+    float cwReveal(float R, float v) {
+        float t = saturate(v * 0.998 + 0.001);
+        float u = saturate(1.0 - t);
+        float p = saturate(materialParams.reveal.x);
+        float s = materialParams.reveal.y;
+        float lo = saturate(u - s * pow(t, p));
+        float hi = saturate(s * pow(u, p) + u);
+        return saturate((R - lo) / max(hi - lo, 1e-5));
+    }
+
+    void material(inout MaterialInputs material) {
+        float2 uv = getUV0();
+        if (materialParams.maps.x > 0.5) {
+            float2 xy = texture(materialParams_normalMap, uv).xy * 2.0 - 1.0;
+            float3 n = float3(xy, sqrt(saturate(1.0 - dot(xy, xy))));
+            n.y = -n.y;
+            material.normal = normalize(n);
+        }
+        prepareMaterial(material);
+
+        float4 base = texture(materialParams_baseColorMap, uv);
+        float mask = materialParams.flags.x > 0.5 ? base.a : texture(materialParams_tintMap, uv).r;
+        float3 albedo = base.rgb * mix(float3(1.0), materialParams.tint, mask);
+        float4 vertex = getColor();
+        if (materialParams.flags.y > 0.5) {
+            albedo *= vertex.rgb;
+        }
+
+        float alpha = materialParams.maps.w > 0.5
+            ? texture(materialParams_alphaMap, uv).r * materialParams.flags.w
+            : base.a * materialParams.flags.w;
+        if (materialParams.flags.z > 0.5) {
+            alpha *= vertex.a;
+        }
+        if (materialParams.reveal.w > 0.5) {
+            float R = texture(materialParams_revealMap, uv).r;
+            R = materialParams.reveal.z > 0.5 ? 1.0 - R : R;
+            alpha *= cwReveal(R, vertex.a);
+        }
+
+#if defined(BLEND_MODE_TRANSPARENT)
+        material.baseColor = float4(albedo * alpha, alpha);
+#elif defined(BLEND_MODE_MASKED)
+        material.baseColor = float4(albedo, alpha);
+#else
+        material.baseColor = float4(albedo, 1.0);
+#endif
+        material.roughness = materialParams.maps.y > 0.5
+            ? clamp(1.0 - texture(materialParams_glossMap, uv).r, 0.04, 1.0)
+            : materialParams.roughness;
+        material.metallic = 0.0;
+        material.ambientOcclusion = materialParams.maps.z > 0.5 ? texture(materialParams_aoMap, uv).r : 1.0;
+    }
+}
